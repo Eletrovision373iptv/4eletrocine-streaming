@@ -1,0 +1,53 @@
+
+name: Atualizar CNN Portugal
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Buscar assinatura nova da IOL
+        id: assinatura
+        shell: bash
+        run: |
+          TOKEN=$(curl -fsS --retry 3 \
+            'https://services.iol.pt/matrix?userId=' | tr -d '\r\n')
+
+          if [ -z "$TOKEN" ]; then
+            echo "A IOL nao retornou assinatura."
+            exit 1
+          fi
+
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Criar playlist CNN Portugal
+        env:
+          TOKEN: ${{ steps.assinatura.outputs.token }}
+        run: |
+          printf '#EXTM3U\n' > cnn-portugal.m3u8
+          printf '#EXTINF:-1 tvg-id="CNNPortugal.pt" tvg-name="CNN Portugal" group-title="Portugal",CNN Portugal\n' >> cnn-portugal.m3u8
+          printf 'https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=%s\n' "$TOKEN" >> cnn-portugal.m3u8
+
+      - name: Salvar atualizacao no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cnn-portugal.m3u8
+
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao."
+          else
+            git commit -m "Atualizar link CNN Portugal"
+            git push
+          fi
