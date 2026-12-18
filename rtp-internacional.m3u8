@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="RTP Internacional" group-title="Portugal",RTP Internacional
+https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8

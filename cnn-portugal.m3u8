@@ -1,3 +1,3 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="CNNPortugal.pt" tvg-name="CNN Portugal" group-title="Portugal",CNN Portugal
-https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTgvMjAyNiA4OjM5OjEzIFBNJmhhc2hfdmFsdWU9ZnljUXhiRlRGc0JFUGFnN0hrQXErQT09JnZhbGlkbWludXRlcz0xNDQwJmlkPTY0Yjg0MTU0LWZjY2EtNDc5OC05NDIyLTg5NmJmODJmZjdiNw==
+#EXTINF:-1 tvg-name="CNN Portugal" group-title="Portugal",CNN Portugal
+https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTgvMjAyNiAxMDozODo1OSBQTSZoYXNoX3ZhbHVlPVpzUEVDRzNwZHQzV2c3ZjRHTHdpRlE9PSZ2YWxpZG1pbnV0ZXM9MTQ0MCZpZD05MDBhMzU5Yy02NTZiLTQ4Y2ItOGMyZi1hYmU5ZjU2YWQ4OWU=

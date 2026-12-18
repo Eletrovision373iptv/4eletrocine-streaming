@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="RTP Madeira" group-title="Portugal",RTP Madeira
+https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8

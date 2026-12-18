@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="RTP Acores" group-title="Portugal",RTP Acores
+https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8
