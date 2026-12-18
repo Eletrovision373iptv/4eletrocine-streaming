@@ -1,5 +1,5 @@
 
-name: Atualizar CNN Portugal
+name: Atualizar canais Portugal
 
 on:
   workflow_dispatch:
@@ -17,11 +17,13 @@ jobs:
       - name: Baixar repositorio
         uses: actions/checkout@v4
 
-      - name: Buscar assinatura nova da IOL
-        id: assinatura
+      - name: Atualizar playlists
         shell: bash
         run: |
-          TOKEN=$(curl -fsS --retry 3 \
+          set -euo pipefail
+
+          # Obter assinatura da IOL
+          TOKEN=$(curl -fsSL --retry 3 \
             'https://services.iol.pt/matrix?userId=' | tr -d '\r\n')
 
           if [ -z "$TOKEN" ]; then
@@ -29,25 +31,74 @@ jobs:
             exit 1
           fi
 
-          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+          criar_playlist() {
+            arquivo="$1"
+            nome="$2"
+            url="$3"
 
-      - name: Criar playlist CNN Portugal
-        env:
-          TOKEN: ${{ steps.assinatura.outputs.token }}
-        run: |
-          printf '#EXTM3U\n' > cnn-portugal.m3u8
-          printf '#EXTINF:-1 tvg-id="CNNPortugal.pt" tvg-name="CNN Portugal" group-title="Portugal",CNN Portugal\n' >> cnn-portugal.m3u8
-          printf 'https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=%s\n' "$TOKEN" >> cnn-portugal.m3u8
+            {
+              printf '#EXTM3U\n'
+              printf '#EXTINF:-1 tvg-name="%s" group-title="Portugal",%s\n' "$nome" "$nome"
+              printf '%s\n' "$url"
+            } > "$arquivo.tmp"
 
-      - name: Salvar atualizacao no GitHub
+            mv "$arquivo.tmp" "$arquivo"
+            echo "Atualizado: $arquivo"
+          }
+
+          # Canais IOL
+          criar_playlist "cnn-portugal.m3u8" "CNN Portugal" \
+            "https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          criar_playlist "tvi.m3u8" "TVI" \
+            "https://video-auth6.iol.pt/live_tvi/live_tvi/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          criar_playlist "tvi-internacional.m3u8" "TVI Internacional" \
+            "https://video-auth6.iol.pt/live_tvi_internacional/live_tvi_internacional/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          # Buscar enderecos dinamicos da RTP Play
+          atualizar_rtp() {
+            slug="$1"
+            nome="$2"
+            arquivo="$3"
+
+            pagina="https://www.rtp.pt/play/direto/$slug"
+
+            html=$(curl -fsSL --retry 2 --max-time 40 "$pagina") || {
+              echo "Falha ao consultar RTP: $nome"
+              return 0
+            }
+
+            url=$(printf '%s' "$html" |
+              grep -oE 'https?[^"[:space:]<>]*m3u8[^"[:space:]<>]*' |
+              head -n 1 |
+              sed 's/\\u0026/\&/g; s#\\/#/#g' || true)
+
+            if [[ "$url" == https://* || "$url" == http://* ]]; then
+              criar_playlist "$arquivo" "$nome" "$url"
+            else
+              echo "Nao foi possivel extrair o link de $nome. Arquivo anterior preservado."
+            fi
+          }
+
+          atualizar_rtp "rtpmemoria" "RTP Memoria" "rtp-memoria.m3u8"
+          atualizar_rtp "rtpmadeira" "RTP Madeira" "rtp-madeira.m3u8"
+          atualizar_rtp "rtpacores" "RTP Acores" "rtp-acores.m3u8"
+          atualizar_rtp "rtpafrica" "RTP Africa" "rtp-africa.m3u8"
+          atualizar_rtp "rtpinternacional" "RTP Internacional" "rtp-internacional.m3u8"
+
+      - name: Salvar atualizacoes no GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cnn-portugal.m3u8
+
+          git add cnn-portugal.m3u8 tvi.m3u8 tvi-internacional.m3u8 \
+            rtp-memoria.m3u8 rtp-madeira.m3u8 rtp-acores.m3u8 \
+            rtp-africa.m3u8 rtp-internacional.m3u8
 
           if git diff --cached --quiet; then
-            echo "Nenhuma alteracao."
+            echo "Nenhuma alteracao nas playlists."
           else
-            git commit -m "Atualizar link CNN Portugal"
+            git commit -m "Atualizar playlists Portugal"
             git push
           fi
