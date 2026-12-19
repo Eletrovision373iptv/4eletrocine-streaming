@@ -37,17 +37,26 @@ jobs:
             echo "Atualizado: $arquivo"
           }
 
-          echo "Buscando token IOL..."
+          echo "Buscando token IOL pelo IP direto..."
 
-          TOKEN="$(curl -fsSL --retry 3 --max-time 40 \
-            'https://services.iol.pt/matrix?userId=' | tr -d '\r\n')"
-
-          if [ -z "$TOKEN" ]; then
-            echo "ERRO: IOL nao forneceu token."
+          if ! TOKEN="$(curl -4 -fsSL \
+            --resolve services.iol.pt:443:193.126.240.139 \
+            --connect-timeout 20 \
+            --max-time 45 \
+            --retry 1 \
+            --retry-delay 3 \
+            'https://services.iol.pt/matrix?userId=' | tr -d '\r\n')"; then
+            echo "ERRO: Nao foi possivel acessar o servidor de token da IOL."
             exit 1
           fi
 
-          echo "Token recebido. Atualizando canais IOL..."
+          if [ -z "$TOKEN" ]; then
+            echo "ERRO: IOL retornou token vazio."
+            exit 1
+          fi
+
+          echo "Token recebido com sucesso."
+          echo "Atualizando canais IOL..."
 
           criar_playlist "cnn-portugal.m3u8" "CNN Portugal" \
             "https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=$TOKEN"
