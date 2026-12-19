@@ -1,3 +1,3 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="TVI Ficcao" group-title="Portugal",TVI Ficcao
-https://video-auth1.iol.pt/live_tvi_ficcao/live_tvi_ficcao/edge_servers/tvificcao-720p/playlist.m3u8
+https://video-auth1.iol.pt/live_tvi_ficcao/live_tvi_ficcao/edge_servers/tvificcao-720p/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTkvMjAyNiA5OjY6MTcgQU0maGFzaF92YWx1ZT11VVVIUXVJeTlqVzVoTDJTTkVmZkVRPT0mdmFsaWRtaW51dGVzPTE0NDAmaWQ9NDQ2YTFkNzYtYmUwNC00NGJhLWJjOWItM2NhNzJjOTNkMTg0
