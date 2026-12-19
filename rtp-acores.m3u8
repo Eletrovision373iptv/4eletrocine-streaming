@@ -1,3 +1,4 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="RTP Acores" group-title="Portugal",RTP Acores
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0
 https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8
