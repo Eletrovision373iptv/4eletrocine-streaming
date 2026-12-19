@@ -1,0 +1,130 @@
+
+name: Atualizar canais Portugal
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Atualizar somente canais IOL
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          criar_playlist() {
+            arquivo="$1"
+            nome="$2"
+            url="$3"
+
+            {
+              printf '#EXTM3U\n'
+              printf '#EXTINF:-1 tvg-name="%s" group-title="Portugal",%s\n' "$nome" "$nome"
+              printf '%s\n' "$url"
+            } > "$arquivo.tmp"
+
+            mv "$arquivo.tmp" "$arquivo"
+            echo "Atualizado: $arquivo"
+          }
+
+          echo "Buscando token IOL..."
+
+          TOKEN="$(curl -fsSL --retry 3 --max-time 40 \
+            'https://services.iol.pt/matrix?userId=' | tr -d '\r\n')"
+
+          if [ -z "$TOKEN" ]; then
+            echo "ERRO: IOL nao forneceu token."
+            exit 1
+          fi
+
+          echo "Token recebido. Atualizando canais IOL..."
+
+          criar_playlist "cnn-portugal.m3u8" "CNN Portugal" \
+            "https://video-auth6.iol.pt/live_cnn/live_cnn/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          criar_playlist "tvi.m3u8" "TVI" \
+            "https://video-auth6.iol.pt/live_tvi/live_tvi/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          criar_playlist "tvi-internacional.m3u8" "TVI Internacional" \
+            "https://video-auth6.iol.pt/live_tvi_internacional/live_tvi_internacional/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          criar_playlist "tvi-ficcao.m3u8" "TVI Ficcao" \
+            "https://video-auth1.iol.pt/live_tvi_ficcao/live_tvi_ficcao/edge_servers/tvificcao-720p/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+          criar_playlist "tvi-reality.m3u8" "TVI Reality" \
+            "https://video-auth1.iol.pt/live_tvi_reality/live_tvi_reality/edge_servers/tvireality-720_passthrough/playlist.m3u8?wmsAuthSign=$TOKEN"
+
+      - name: Montar playlist principal sem alterar canais existentes
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          REPO="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main"
+
+          : > portugal.m3u
+          printf '#EXTM3U\n' >> portugal.m3u
+
+          adicionar_principal() {
+            arquivo="$1"
+            nome="$2"
+
+            if [ -f "$arquivo" ]; then
+              printf '#EXTINF:-1 tvg-name="%s" group-title="Portugal",%s\n' \
+                "$nome" "$nome" >> portugal.m3u
+              printf '%s/%s\n' "$REPO" "$arquivo" >> portugal.m3u
+            else
+              echo "Arquivo nao encontrado: $arquivo"
+            fi
+          }
+
+          adicionar_principal "cnn-portugal.m3u8" "CNN Portugal"
+          adicionar_principal "sic.m3u8" "SIC"
+          adicionar_principal "tvi.m3u8" "TVI"
+          adicionar_principal "rtp-3.m3u8" "RTP 3"
+          adicionar_principal "sic-noticias.m3u8" "SIC Noticias"
+          adicionar_principal "euronews.m3u8" "Euronews"
+          adicionar_principal "artv.m3u8" "ARTV"
+          adicionar_principal "rtp-memoria.m3u8" "RTP Memoria"
+          adicionar_principal "rtp-madeira.m3u8" "RTP Madeira"
+          adicionar_principal "rtp-acores.m3u8" "RTP Acores"
+          adicionar_principal "rtp-africa.m3u8" "RTP Africa"
+          adicionar_principal "rtp-internacional.m3u8" "RTP Internacional"
+          adicionar_principal "tvi-internacional.m3u8" "TVI Internacional"
+          adicionar_principal "tvi-africa.m3u8" "TVI Africa"
+          adicionar_principal "tvi-ficcao.m3u8" "TVI Ficcao"
+          adicionar_principal "tvi-reality.m3u8" "TVI Reality"
+          adicionar_principal "porto-canal.m3u8" "Porto Canal"
+          adicionar_principal "kuriakos-tv.m3u8" "Kuriakos TV"
+
+      - name: Salvar somente os arquivos IOL e playlist principal
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- \
+            cnn-portugal.m3u8 \
+            tvi.m3u8 \
+            tvi-internacional.m3u8 \
+            tvi-ficcao.m3u8 \
+            tvi-reality.m3u8 \
+            portugal.m3u
+
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao."
+          else
+            git commit -m "Renovar canais IOL Portugal"
+            git push
+          fi
