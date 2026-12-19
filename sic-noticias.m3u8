@@ -1,3 +1,4 @@
 #EXTM3U
 #EXTINF:-1 tvg-name="SIC Noticias" group-title="Portugal",SIC Noticias
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:93.0) Gecko/20100101 Firefox/93.0
 https://d277k9d1h9dro4.cloudfront.net/out/v1/293e7c3464824cbd8818ab8e49dc5fe9/index.m3u8
