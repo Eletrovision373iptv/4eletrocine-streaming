@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="RTP 3" group-title="Portugal",RTP 3
+http://streaming-live.rtp.pt/liverepeater/rtpnHD.smil/playlist.m3u8

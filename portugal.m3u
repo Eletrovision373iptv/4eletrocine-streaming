@@ -1,0 +1,37 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="CNN Portugal" group-title="Portugal",CNN Portugal
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/cnn-portugal.m3u8
+#EXTINF:-1 tvg-name="SIC" group-title="Portugal",SIC
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/sic.m3u8
+#EXTINF:-1 tvg-name="TVI" group-title="Portugal",TVI
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/tvi.m3u8
+#EXTINF:-1 tvg-name="RTP 3" group-title="Portugal",RTP 3
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/rtp-3.m3u8
+#EXTINF:-1 tvg-name="SIC Noticias" group-title="Portugal",SIC Noticias
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/sic-noticias.m3u8
+#EXTINF:-1 tvg-name="Euronews" group-title="Portugal",Euronews
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/euronews.m3u8
+#EXTINF:-1 tvg-name="ARTV" group-title="Portugal",ARTV
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/artv.m3u8
+#EXTINF:-1 tvg-name="RTP Memoria" group-title="Portugal",RTP Memoria
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/rtp-memoria.m3u8
+#EXTINF:-1 tvg-name="RTP Madeira" group-title="Portugal",RTP Madeira
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/rtp-madeira.m3u8
+#EXTINF:-1 tvg-name="RTP Acores" group-title="Portugal",RTP Acores
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/rtp-acores.m3u8
+#EXTINF:-1 tvg-name="RTP Africa" group-title="Portugal",RTP Africa
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/rtp-africa.m3u8
+#EXTINF:-1 tvg-name="RTP Internacional" group-title="Portugal",RTP Internacional
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/rtp-internacional.m3u8
+#EXTINF:-1 tvg-name="TVI Internacional" group-title="Portugal",TVI Internacional
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/tvi-internacional.m3u8
+#EXTINF:-1 tvg-name="TVI Africa" group-title="Portugal",TVI Africa
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/tvi-africa.m3u8
+#EXTINF:-1 tvg-name="TVI Ficcao" group-title="Portugal",TVI Ficcao
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/tvi-ficcao.m3u8
+#EXTINF:-1 tvg-name="TVI Reality" group-title="Portugal",TVI Reality
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/tvi-reality.m3u8
+#EXTINF:-1 tvg-name="Porto Canal" group-title="Portugal",Porto Canal
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/porto-canal.m3u8
+#EXTINF:-1 tvg-name="Kuriakos TV" group-title="Portugal",Kuriakos TV
+https://raw.githubusercontent.com/Eletrovision373iptv/4eletrocine-streaming/main/kuriakos-tv.m3u8
